@@ -1,0 +1,39 @@
+{
+  "districts": {
+    "ref": "d-north",
+    "ward": "北埠",
+    "postcode": "310201",
+    "boundaries": "北至埠桥，南至虹路"
+  },
+  "roads": {
+    "ref": "road-carp",
+    "official": "鲤鱼巷",
+    "first_no": 2,
+    "last_no": 62,
+    "parity": "even",
+    "districts": "d-north"
+  },
+  "aliases": {
+    "ref": "a-carp",
+    "spoken": "鱼仔巷",
+    "locale": "local",
+    "reviewed": true,
+    "evidence": "北埠老门牌照片第8页",
+    "roads": "road-carp"
+  },
+  "editions": {
+    "ref": "release-north",
+    "edition": 7,
+    "effective": "2026-12-10",
+    "approver": "公共地名审订席",
+    "aliases": "a-carp"
+  },
+  "readbacks": {
+    "ref": "slip-32",
+    "house_no": 32,
+    "incoming": "鱼仔巷三十二号",
+    "purpose": "问路",
+    "editions": "release-north",
+    "roads": "road-carp"
+  }
+}
