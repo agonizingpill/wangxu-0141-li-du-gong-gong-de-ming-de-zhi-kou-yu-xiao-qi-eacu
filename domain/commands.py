@@ -68,3 +68,9 @@ NO_REPLAY = NO_REPLAY | {'interpret-public-address'}
 
 
 OPERATIONS['address-edition'] = (civic_address.commit_edition, ADMIN)
+
+
+# 夜班热线两路转写试线：开一场（当前门牌册快照 + 两路判词 + 定班）与按场号查回。
+from trial import commands as trial_commands  # noqa: E402
+OPERATIONS['trial-open'] = (trial_commands.open_trial, TEAM)
+OPERATIONS['trial-query'] = (trial_commands.query_report, TEAM)

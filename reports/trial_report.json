@@ -1,0 +1,1350 @@
+{
+  "scenario": "night-hotline-dual-route-trial",
+  "night": "2026-12-11",
+  "generated_at": "2026-12-11T23:34:46+00:00",
+  "database": "/workspace/data/trial.sqlite3",
+  "case_count": 20,
+  "session_count": 20,
+  "capacity": {
+    "max_wrong_address": 1,
+    "max_callbacks": 2,
+    "evening_callback_calls": 2,
+    "patrol_correction_households": 1
+  },
+  "slo": {
+    "threshold_ms": 90,
+    "session_count": 20,
+    "within_threshold": 20,
+    "required_within": 19,
+    "passed": true,
+    "min_ms": 1.47,
+    "median_ms": 1.727,
+    "max_ms": 4.781,
+    "latencies_ms": [
+      2.984,
+      1.83,
+      1.47,
+      1.62,
+      1.557,
+      1.602,
+      1.495,
+      1.645,
+      1.686,
+      1.499,
+      4.781,
+      1.698,
+      1.564,
+      1.858,
+      1.844,
+      1.762,
+      1.836,
+      1.727,
+      1.769,
+      1.846
+    ]
+  },
+  "receipt_simulation": {
+    "outage_after_changhao": 10,
+    "auto_recovered": true,
+    "recovered_receipts": 10,
+    "status_counts": {
+      "delivered": 20
+    }
+  },
+  "events": [
+    {
+      "seq": 1,
+      "kind": "case_seeded",
+      "changhao": null,
+      "occurred_at": "2026-12-11 23:34:46",
+      "payload": {
+        "case_count": 20,
+        "note": "班长从门牌解释留单中挑出二十张已核地址单子",
+        "special_order": "slip-t03"
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "receipt_outage",
+      "changhao": null,
+      "occurred_at": "2026-12-11 23:34:46",
+      "payload": {
+        "after_changhao": 10,
+        "reason": "定班回执通道中断（脚本模拟）"
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "address_correction",
+      "changhao": 11,
+      "occurred_at": "2026-12-11 23:34:46",
+      "payload": {
+        "arrival_changhao": 11,
+        "new": {
+          "address": "北埠 源溪巷1088号",
+          "house_no": 1088,
+          "road": "源溪巷",
+          "road_ref": "road-yuanxi-corrected"
+        },
+        "old": {
+          "address": "北埠 沅溪巷1088号",
+          "house_no": 1088,
+          "road": "沅溪巷",
+          "road_ref": "road-yuanxi-high"
+        },
+        "order_ref": "slip-t17",
+        "reason": "门牌勘误：高段同音巷名『沅溪巷』应为『源溪巷』，1088 号不变",
+        "record_ref": "correction-slip-t17-20261211",
+        "snapshot_rule": "到达场仍照开场快照(v1)判；下一场起用 v2 更正地址"
+      }
+    },
+    {
+      "seq": 4,
+      "kind": "receipt_recovered",
+      "changhao": null,
+      "occurred_at": "2026-12-11 23:34:46",
+      "payload": {
+        "flushed": 10,
+        "via": "cli-or-runner"
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "changhao": 1,
+      "session_ref": "SX-20261211-0001",
+      "book_version": 1,
+      "latency_ms": 2.984,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 2,
+      "session_ref": "SX-20261211-0002",
+      "book_version": 1,
+      "latency_ms": 1.83,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 3,
+      "session_ref": "SX-20261211-0003",
+      "book_version": 1,
+      "latency_ms": 1.47,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 4,
+      "session_ref": "SX-20261211-0004",
+      "book_version": 1,
+      "latency_ms": 1.62,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 5,
+      "session_ref": "SX-20261211-0005",
+      "book_version": 1,
+      "latency_ms": 1.557,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 6,
+      "session_ref": "SX-20261211-0006",
+      "book_version": 1,
+      "latency_ms": 1.602,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 7,
+      "session_ref": "SX-20261211-0007",
+      "book_version": 1,
+      "latency_ms": 1.495,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 8,
+      "session_ref": "SX-20261211-0008",
+      "book_version": 1,
+      "latency_ms": 1.645,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 9,
+      "session_ref": "SX-20261211-0009",
+      "book_version": 1,
+      "latency_ms": 1.686,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 10,
+      "session_ref": "SX-20261211-0010",
+      "book_version": 1,
+      "latency_ms": 1.499,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 11,
+      "session_ref": "SX-20261211-0011",
+      "book_version": 1,
+      "latency_ms": 4.781,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": true
+    },
+    {
+      "changhao": 12,
+      "session_ref": "SX-20261211-0012",
+      "book_version": 2,
+      "latency_ms": 1.698,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 13,
+      "session_ref": "SX-20261211-0013",
+      "book_version": 2,
+      "latency_ms": 1.564,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 14,
+      "session_ref": "SX-20261211-0014",
+      "book_version": 2,
+      "latency_ms": 1.858,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 15,
+      "session_ref": "SX-20261211-0015",
+      "book_version": 2,
+      "latency_ms": 1.844,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 16,
+      "session_ref": "SX-20261211-0016",
+      "book_version": 2,
+      "latency_ms": 1.762,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 17,
+      "session_ref": "SX-20261211-0017",
+      "book_version": 2,
+      "latency_ms": 1.836,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 18,
+      "session_ref": "SX-20261211-0018",
+      "book_version": 2,
+      "latency_ms": 1.727,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 19,
+      "session_ref": "SX-20261211-0019",
+      "book_version": 2,
+      "latency_ms": 1.769,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    },
+    {
+      "changhao": 20,
+      "session_ref": "SX-20261211-0020",
+      "book_version": 2,
+      "latency_ms": 1.846,
+      "within_90ms": true,
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A_wrong": [
+        "slip-t07"
+      ],
+      "A_callbacks": [],
+      "B_wrong": [],
+      "B_callbacks": [
+        "slip-t11",
+        "slip-t14"
+      ],
+      "correction": false
+    }
+  ],
+  "opening_report": {
+    "changhao": 1,
+    "session_ref": "SX-20261211-0001",
+    "book_version": 1,
+    "snapshot_digest": "2eff7bb54228b8ecca5cbce6589f381ea46c627a277875a11e9145235372fe94",
+    "latency_ms": 2.984,
+    "engine_ms": 0.163,
+    "correction": null,
+    "case_count": 20,
+    "capacity": {
+      "max_wrong_address": 1,
+      "max_callbacks": 2,
+      "evening_callback_calls": 2,
+      "patrol_correction_households": 1
+    },
+    "routes": {
+      "A": {
+        "code": "A",
+        "label": "甲路（第一路电话转写）",
+        "total": 20,
+        "matched_count": 19,
+        "wrong_count": 1,
+        "callback_count": 0,
+        "match_refs": [
+          "slip-t01",
+          "slip-t02",
+          "slip-t03",
+          "slip-t04",
+          "slip-t05",
+          "slip-t06",
+          "slip-t08",
+          "slip-t09",
+          "slip-t10",
+          "slip-t11",
+          "slip-t12",
+          "slip-t13",
+          "slip-t14",
+          "slip-t15",
+          "slip-t16",
+          "slip-t17",
+          "slip-t18",
+          "slip-t19",
+          "slip-t20"
+        ],
+        "wrong": [
+          {
+            "order_ref": "slip-t07",
+            "order_address": "北埠 槐安巷18号",
+            "transcript": "槐安巷二十号",
+            "heard_number": 20,
+            "resolved_ref": "slip-t08",
+            "resolved_address": "北埠 槐安巷20号",
+            "reason": "听成邻家/他单门牌，被指到 slip-t08（北埠 槐安巷20号）"
+          }
+        ],
+        "callbacks": []
+      },
+      "B": {
+        "code": "B",
+        "label": "乙路（第二路电话转写）",
+        "total": 20,
+        "matched_count": 18,
+        "wrong_count": 0,
+        "callback_count": 2,
+        "match_refs": [
+          "slip-t01",
+          "slip-t02",
+          "slip-t03",
+          "slip-t04",
+          "slip-t05",
+          "slip-t06",
+          "slip-t07",
+          "slip-t08",
+          "slip-t09",
+          "slip-t10",
+          "slip-t12",
+          "slip-t13",
+          "slip-t15",
+          "slip-t16",
+          "slip-t17",
+          "slip-t18",
+          "slip-t19",
+          "slip-t20"
+        ],
+        "wrong": [],
+        "callbacks": [
+          {
+            "order_ref": "slip-t11",
+            "order_address": "北埠 桐花巷12号",
+            "transcript": "桐花巷，号数没听真，只记得巷口有棵梧桐树",
+            "reason": "原话里没有可解析的门牌号码，需回拨问清"
+          },
+          {
+            "order_ref": "slip-t14",
+            "order_address": "北埠 板桥巷7号",
+            "transcript": "板桥巷那边门牌号没听清，只听见说是巷尾",
+            "reason": "原话里没有可解析的门牌号码，需回拨问清"
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "order_ref": "slip-t01",
+        "route": "A",
+        "transcript": "鱼仔巷三十二号",
+        "number_value": 32,
+        "number_token": "三十二",
+        "heard_road": "鲤鱼巷",
+        "resolved_road": "鲤鱼巷",
+        "resolved_ref": "slip-t01",
+        "resolved_address": "北埠 鲤鱼巷32号",
+        "order_address": "北埠 鲤鱼巷32号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t01",
+        "route": "B",
+        "transcript": "鱼仔巷32号",
+        "number_value": 32,
+        "number_token": "32",
+        "heard_road": "鲤鱼巷",
+        "resolved_road": "鲤鱼巷",
+        "resolved_ref": "slip-t01",
+        "resolved_address": "北埠 鲤鱼巷32号",
+        "order_address": "北埠 鲤鱼巷32号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t02",
+        "route": "A",
+        "transcript": "鱼仔巷四十六号",
+        "number_value": 46,
+        "number_token": "四十六",
+        "heard_road": "鲤鱼巷",
+        "resolved_road": "鲤鱼巷",
+        "resolved_ref": "slip-t02",
+        "resolved_address": "北埠 鲤鱼巷46号",
+        "order_address": "北埠 鲤鱼巷46号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t02",
+        "route": "B",
+        "transcript": "鱼仔巷46号",
+        "number_value": 46,
+        "number_token": "46",
+        "heard_road": "鲤鱼巷",
+        "resolved_road": "鲤鱼巷",
+        "resolved_ref": "slip-t02",
+        "resolved_address": "北埠 鲤鱼巷46号",
+        "order_address": "北埠 鲤鱼巷46号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t03",
+        "route": "A",
+        "transcript": "鱼仔巷一万零三十二号",
+        "number_value": 10032,
+        "number_token": "一万零三十二",
+        "heard_road": "鲤鱼巷",
+        "resolved_road": "鲤鱼巷",
+        "resolved_ref": "slip-t03",
+        "resolved_address": "北埠 鲤鱼巷10032号",
+        "order_address": "北埠 鲤鱼巷10032号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t03",
+        "route": "B",
+        "transcript": "鱼仔巷10032号",
+        "number_value": 10032,
+        "number_token": "10032",
+        "heard_road": "鲤鱼巷",
+        "resolved_road": "鲤鱼巷",
+        "resolved_ref": "slip-t03",
+        "resolved_address": "北埠 鲤鱼巷10032号",
+        "order_address": "北埠 鲤鱼巷10032号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t04",
+        "route": "A",
+        "transcript": "月牙巷九号",
+        "number_value": 9,
+        "number_token": "九",
+        "heard_road": "月牙巷",
+        "resolved_road": "月牙巷",
+        "resolved_ref": "slip-t04",
+        "resolved_address": "北埠 月牙巷9号",
+        "order_address": "北埠 月牙巷9号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t04",
+        "route": "B",
+        "transcript": "月牙巷9号",
+        "number_value": 9,
+        "number_token": "9",
+        "heard_road": "月牙巷",
+        "resolved_road": "月牙巷",
+        "resolved_ref": "slip-t04",
+        "resolved_address": "北埠 月牙巷9号",
+        "order_address": "北埠 月牙巷9号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t05",
+        "route": "A",
+        "transcript": "清河巷二十四号",
+        "number_value": 24,
+        "number_token": "二十四",
+        "heard_road": "清河巷",
+        "resolved_road": "清河巷",
+        "resolved_ref": "slip-t05",
+        "resolved_address": "北埠 清河巷24号",
+        "order_address": "北埠 清河巷24号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t05",
+        "route": "B",
+        "transcript": "清河巷24号",
+        "number_value": 24,
+        "number_token": "24",
+        "heard_road": "清河巷",
+        "resolved_road": "清河巷",
+        "resolved_ref": "slip-t05",
+        "resolved_address": "北埠 清河巷24号",
+        "order_address": "北埠 清河巷24号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t06",
+        "route": "A",
+        "transcript": "石鼓巷十六号",
+        "number_value": 16,
+        "number_token": "十六",
+        "heard_road": "石鼓巷",
+        "resolved_road": "石鼓巷",
+        "resolved_ref": "slip-t06",
+        "resolved_address": "北埠 石鼓巷16号",
+        "order_address": "北埠 石鼓巷16号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t06",
+        "route": "B",
+        "transcript": "石鼓巷16号",
+        "number_value": 16,
+        "number_token": "16",
+        "heard_road": "石鼓巷",
+        "resolved_road": "石鼓巷",
+        "resolved_ref": "slip-t06",
+        "resolved_address": "北埠 石鼓巷16号",
+        "order_address": "北埠 石鼓巷16号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t07",
+        "route": "A",
+        "transcript": "槐安巷二十号",
+        "number_value": 20,
+        "number_token": "二十",
+        "heard_road": "槐安巷",
+        "resolved_road": "槐安巷",
+        "resolved_ref": "slip-t08",
+        "resolved_address": "北埠 槐安巷20号",
+        "order_address": "北埠 槐安巷18号",
+        "verdict": "wrong_address",
+        "reason": "听成邻家/他单门牌，被指到 slip-t08（北埠 槐安巷20号）"
+      },
+      {
+        "order_ref": "slip-t07",
+        "route": "B",
+        "transcript": "槐安巷十八号",
+        "number_value": 18,
+        "number_token": "十八",
+        "heard_road": "槐安巷",
+        "resolved_road": "槐安巷",
+        "resolved_ref": "slip-t07",
+        "resolved_address": "北埠 槐安巷18号",
+        "order_address": "北埠 槐安巷18号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t08",
+        "route": "A",
+        "transcript": "槐安巷二十号",
+        "number_value": 20,
+        "number_token": "二十",
+        "heard_road": "槐安巷",
+        "resolved_road": "槐安巷",
+        "resolved_ref": "slip-t08",
+        "resolved_address": "北埠 槐安巷20号",
+        "order_address": "北埠 槐安巷20号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t08",
+        "route": "B",
+        "transcript": "槐安巷20号",
+        "number_value": 20,
+        "number_token": "20",
+        "heard_road": "槐安巷",
+        "resolved_road": "槐安巷",
+        "resolved_ref": "slip-t08",
+        "resolved_address": "北埠 槐安巷20号",
+        "order_address": "北埠 槐安巷20号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t09",
+        "route": "A",
+        "transcript": "槐安巷三十号",
+        "number_value": 30,
+        "number_token": "三十",
+        "heard_road": "槐安巷",
+        "resolved_road": "槐安巷",
+        "resolved_ref": "slip-t09",
+        "resolved_address": "北埠 槐安巷30号",
+        "order_address": "北埠 槐安巷30号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t09",
+        "route": "B",
+        "transcript": "槐安巷30号",
+        "number_value": 30,
+        "number_token": "30",
+        "heard_road": "槐安巷",
+        "resolved_road": "槐安巷",
+        "resolved_ref": "slip-t09",
+        "resolved_address": "北埠 槐安巷30号",
+        "order_address": "北埠 槐安巷30号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t10",
+        "route": "A",
+        "transcript": "清河巷五十八号",
+        "number_value": 58,
+        "number_token": "五十八",
+        "heard_road": "清河巷",
+        "resolved_road": "清河巷",
+        "resolved_ref": "slip-t10",
+        "resolved_address": "北埠 清河巷58号",
+        "order_address": "北埠 清河巷58号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t10",
+        "route": "B",
+        "transcript": "清河巷58号",
+        "number_value": 58,
+        "number_token": "58",
+        "heard_road": "清河巷",
+        "resolved_road": "清河巷",
+        "resolved_ref": "slip-t10",
+        "resolved_address": "北埠 清河巷58号",
+        "order_address": "北埠 清河巷58号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t11",
+        "route": "A",
+        "transcript": "桐花巷十二号",
+        "number_value": 12,
+        "number_token": "十二",
+        "heard_road": "桐花巷",
+        "resolved_road": "桐花巷",
+        "resolved_ref": "slip-t11",
+        "resolved_address": "北埠 桐花巷12号",
+        "order_address": "北埠 桐花巷12号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t11",
+        "route": "B",
+        "transcript": "桐花巷，号数没听真，只记得巷口有棵梧桐树",
+        "number_value": null,
+        "number_token": null,
+        "heard_road": "桐花巷",
+        "resolved_road": null,
+        "resolved_ref": null,
+        "resolved_address": null,
+        "order_address": "北埠 桐花巷12号",
+        "verdict": "callback",
+        "reason": "原话里没有可解析的门牌号码，需回拨问清"
+      },
+      {
+        "order_ref": "slip-t12",
+        "route": "A",
+        "transcript": "桐花巷三十六号",
+        "number_value": 36,
+        "number_token": "三十六",
+        "heard_road": "桐花巷",
+        "resolved_road": "桐花巷",
+        "resolved_ref": "slip-t12",
+        "resolved_address": "北埠 桐花巷36号",
+        "order_address": "北埠 桐花巷36号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t12",
+        "route": "B",
+        "transcript": "桐花巷36号",
+        "number_value": 36,
+        "number_token": "36",
+        "heard_road": "桐花巷",
+        "resolved_road": "桐花巷",
+        "resolved_ref": "slip-t12",
+        "resolved_address": "北埠 桐花巷36号",
+        "order_address": "北埠 桐花巷36号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t13",
+        "route": "A",
+        "transcript": "板桥巷十五号",
+        "number_value": 15,
+        "number_token": "十五",
+        "heard_road": "板桥巷",
+        "resolved_road": "板桥巷",
+        "resolved_ref": "slip-t13",
+        "resolved_address": "北埠 板桥巷15号",
+        "order_address": "北埠 板桥巷15号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t13",
+        "route": "B",
+        "transcript": "板桥巷15号",
+        "number_value": 15,
+        "number_token": "15",
+        "heard_road": "板桥巷",
+        "resolved_road": "板桥巷",
+        "resolved_ref": "slip-t13",
+        "resolved_address": "北埠 板桥巷15号",
+        "order_address": "北埠 板桥巷15号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t14",
+        "route": "A",
+        "transcript": "板桥巷七号",
+        "number_value": 7,
+        "number_token": "七",
+        "heard_road": "板桥巷",
+        "resolved_road": "板桥巷",
+        "resolved_ref": "slip-t14",
+        "resolved_address": "北埠 板桥巷7号",
+        "order_address": "北埠 板桥巷7号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t14",
+        "route": "B",
+        "transcript": "板桥巷那边门牌号没听清，只听见说是巷尾",
+        "number_value": null,
+        "number_token": null,
+        "heard_road": "板桥巷",
+        "resolved_road": null,
+        "resolved_ref": null,
+        "resolved_address": null,
+        "order_address": "北埠 板桥巷7号",
+        "verdict": "callback",
+        "reason": "原话里没有可解析的门牌号码，需回拨问清"
+      },
+      {
+        "order_ref": "slip-t15",
+        "route": "A",
+        "transcript": "月牙巷二十一号",
+        "number_value": 21,
+        "number_token": "二十一",
+        "heard_road": "月牙巷",
+        "resolved_road": "月牙巷",
+        "resolved_ref": "slip-t15",
+        "resolved_address": "北埠 月牙巷21号",
+        "order_address": "北埠 月牙巷21号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t15",
+        "route": "B",
+        "transcript": "月牙巷21号",
+        "number_value": 21,
+        "number_token": "21",
+        "heard_road": "月牙巷",
+        "resolved_road": "月牙巷",
+        "resolved_ref": "slip-t15",
+        "resolved_address": "北埠 月牙巷21号",
+        "order_address": "北埠 月牙巷21号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t16",
+        "route": "A",
+        "transcript": "石鼓巷四十四号",
+        "number_value": 44,
+        "number_token": "四十四",
+        "heard_road": "石鼓巷",
+        "resolved_road": "石鼓巷",
+        "resolved_ref": "slip-t16",
+        "resolved_address": "北埠 石鼓巷44号",
+        "order_address": "北埠 石鼓巷44号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t16",
+        "route": "B",
+        "transcript": "石鼓巷44号",
+        "number_value": 44,
+        "number_token": "44",
+        "heard_road": "石鼓巷",
+        "resolved_road": "石鼓巷",
+        "resolved_ref": "slip-t16",
+        "resolved_address": "北埠 石鼓巷44号",
+        "order_address": "北埠 石鼓巷44号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t17",
+        "route": "A",
+        "transcript": "沅溪巷一千零八十八号",
+        "number_value": 1088,
+        "number_token": "一千零八十八",
+        "heard_road": "沅溪巷",
+        "resolved_road": "沅溪巷",
+        "resolved_ref": "slip-t17",
+        "resolved_address": "北埠 沅溪巷1088号",
+        "order_address": "北埠 沅溪巷1088号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t17",
+        "route": "B",
+        "transcript": "沅溪巷1088号",
+        "number_value": 1088,
+        "number_token": "1088",
+        "heard_road": "沅溪巷",
+        "resolved_road": "沅溪巷",
+        "resolved_ref": "slip-t17",
+        "resolved_address": "北埠 沅溪巷1088号",
+        "order_address": "北埠 沅溪巷1088号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t18",
+        "route": "A",
+        "transcript": "灯笼巷十三号",
+        "number_value": 13,
+        "number_token": "十三",
+        "heard_road": "灯笼巷",
+        "resolved_road": "灯笼巷",
+        "resolved_ref": "slip-t18",
+        "resolved_address": "北埠 灯笼巷13号",
+        "order_address": "北埠 灯笼巷13号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t18",
+        "route": "B",
+        "transcript": "灯笼巷13号",
+        "number_value": 13,
+        "number_token": "13",
+        "heard_road": "灯笼巷",
+        "resolved_road": "灯笼巷",
+        "resolved_ref": "slip-t18",
+        "resolved_address": "北埠 灯笼巷13号",
+        "order_address": "北埠 灯笼巷13号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t19",
+        "route": "A",
+        "transcript": "灯笼巷二十七号",
+        "number_value": 27,
+        "number_token": "二十七",
+        "heard_road": "灯笼巷",
+        "resolved_road": "灯笼巷",
+        "resolved_ref": "slip-t19",
+        "resolved_address": "北埠 灯笼巷27号",
+        "order_address": "北埠 灯笼巷27号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t19",
+        "route": "B",
+        "transcript": "灯笼巷27号",
+        "number_value": 27,
+        "number_token": "27",
+        "heard_road": "灯笼巷",
+        "resolved_road": "灯笼巷",
+        "resolved_ref": "slip-t19",
+        "resolved_address": "北埠 灯笼巷27号",
+        "order_address": "北埠 灯笼巷27号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t20",
+        "route": "A",
+        "transcript": "和平巷七十六号",
+        "number_value": 76,
+        "number_token": "七十六",
+        "heard_road": "和平巷",
+        "resolved_road": "和平巷",
+        "resolved_ref": "slip-t20",
+        "resolved_address": "北埠 和平巷76号",
+        "order_address": "北埠 和平巷76号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      },
+      {
+        "order_ref": "slip-t20",
+        "route": "B",
+        "transcript": "和平巷76号",
+        "number_value": 76,
+        "number_token": "76",
+        "heard_road": "和平巷",
+        "resolved_road": "和平巷",
+        "resolved_ref": "slip-t20",
+        "resolved_address": "北埠 和平巷76号",
+        "order_address": "北埠 和平巷76号",
+        "verdict": "match",
+        "reason": "问到原单那户，算相符"
+      }
+    ],
+    "decision": {
+      "mode": "route",
+      "route": "B",
+      "label": "乙路",
+      "full_label": "乙路（第二路电话转写）",
+      "capacity": {
+        "max_wrong_address": 1,
+        "max_callbacks": 2,
+        "evening_callback_calls": 2,
+        "patrol_correction_households": 1
+      },
+      "eligibility": {
+        "A": {
+          "eligible": true,
+          "breaches": []
+        },
+        "B": {
+          "eligible": true,
+          "breaches": []
+        }
+      },
+      "comparison": [
+        {
+          "route": "A",
+          "label": "甲路（第一路电话转写）",
+          "matched": 19,
+          "wrong_address": 1,
+          "callbacks": 0,
+          "wrong_gate": "≤1（实测 1）",
+          "callback_gate": "≤2（实测 0）",
+          "eligible": true,
+          "required_work": [
+            "巡街员纠正错址 1 趟"
+          ]
+        },
+        {
+          "route": "B",
+          "label": "乙路（第二路电话转写）",
+          "matched": 18,
+          "wrong_address": 0,
+          "callbacks": 2,
+          "wrong_gate": "≤1（实测 0）",
+          "callback_gate": "≤2（实测 2）",
+          "eligible": true,
+          "required_work": [
+            "晚班回拨 2 通"
+          ]
+        }
+      ],
+      "selection_rule": "两路都够格：按错址户数优先、回拨通数次之的次序定班（错址要派巡街外勤且有指错门风险，回拨可由晚班电话补齐）。",
+      "selected_reason": "两路都够格：按错址户数优先、回拨通数次之的次序定班（错址要派巡街外勤且有指错门风险，回拨可由晚班电话补齐）。 甲路错址 1 户（slip-t07 槐安巷18号被听成20号、指到邻家 slip-t08），要动用唯一一趟巡街纠正；乙路错址 0 户，而 slip-t11、slip-t14 两张没听到号正好用满晚班两通回拨额度，由班内电话回拨补齐即可上岗。",
+      "saved_work": [
+        {
+          "kind": "patrol_correction_trip",
+          "text": "选 乙路 零错址，省下 甲路 那 1 户错址所需的巡街员上门纠正工（本题即 slip-t07 听成 slip-t08 邻家号的一趟）。"
+        }
+      ],
+      "night_arrangement": [
+        {
+          "kind": "callback",
+          "call_no": 1,
+          "order_ref": "slip-t11",
+          "order_address": "北埠 桐花巷12号",
+          "action": "晚班第 1 通回拨 slip-t11：原话里没有可解析的门牌号码，需回拨问清"
+        },
+        {
+          "kind": "callback",
+          "call_no": 2,
+          "order_ref": "slip-t14",
+          "order_address": "北埠 板桥巷7号",
+          "action": "晚班第 2 通回拨 slip-t14：原话里没有可解析的门牌号码，需回拨问清"
+        }
+      ],
+      "patrol_plan": [],
+      "manual_fallback": null
+    },
+    "audit": {
+      "changhao": 1,
+      "session_ref": "SX-20261211-0001",
+      "assignment": "B",
+      "assignment_label": "乙路",
+      "A": {
+        "wrong": [
+          "slip-t07"
+        ],
+        "wrong_targets": {
+          "slip-t07": "slip-t08"
+        },
+        "callbacks": []
+      },
+      "B": {
+        "wrong": [],
+        "wrong_targets": {},
+        "callbacks": [
+          "slip-t11",
+          "slip-t14"
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "拿二十张单子连试二十场，场号 1..20 齐备且场号唯一",
+      "passed": true,
+      "detail": "persisted_sessions=20"
+    },
+    {
+      "name": "从开试到看到两路成绩和当班安排，至少十九场在 90 毫秒内办完",
+      "passed": true,
+      "detail": "20/20 within 90ms；ms=2.98,1.83,1.47,1.62,1.56,1.60,1.50,1.65,1.69,1.50,4.78,1.70,1.56,1.86,1.84,1.76,1.84,1.73,1.77,1.85"
+    },
+    {
+      "name": "特单 slip-t03：甲『一万零三十二号』、乙『10032号』两路都认到 10032",
+      "passed": true,
+      "detail": "A→10032 北埠 鲤鱼巷10032号；B→10032 北埠 鲤鱼巷10032号"
+    },
+    {
+      "name": "开场甲路：仅 slip-t07 一张错址且指到邻家 slip-t08，无回拨，相符19张",
+      "passed": true,
+      "detail": "A wrong=['slip-t07'] targets={'slip-t07': 'slip-t08'} callbacks=[]"
+    },
+    {
+      "name": "开场乙路：slip-t11、slip-t14 两张没听到号需回拨，无错址，相符18张",
+      "passed": true,
+      "detail": "B callbacks=['slip-t11', 'slip-t14'] wrong=[]"
+    },
+    {
+      "name": "两路都够格（甲错址1≤1/回拨0≤2；乙错址0≤1/回拨2≤2）并定下乙路给晚班",
+      "passed": true,
+      "detail": "chosen=B；安排=['slip-t11', 'slip-t14']"
+    },
+    {
+      "name": "定班理由说清选乙省了巡街员纠正错址的一趟工",
+      "passed": true,
+      "detail": "选 乙路 零错址，省下 甲路 那 1 户错址所需的巡街员上门纠正工（本题即 slip-t07 听成 slip-t08 邻家号的一趟）。"
+    },
+    {
+      "name": "更正到达前的第1–10场一律照开试时 v1 门牌（清河巷1088）判",
+      "passed": true,
+      "detail": "场1 t17 A=北埠 沅溪巷1088号 B=北埠 沅溪巷1088号"
+    },
+    {
+      "name": "更正记录晚到的第11场当场仍照开试时门牌判（快照 v1，未被同场提交污染）",
+      "passed": true,
+      "detail": "book_version=1，t17 A=北埠 沅溪巷1088号 B=北埠 沅溪巷1088号"
+    },
+    {
+      "name": "第12场起两路在下一场都认更正后的地址（清禾巷1088）",
+      "passed": true,
+      "detail": "场12 t17 A=北埠 源溪巷1088号 B=北埠 源溪巷1088号；场20 A=北埠 源溪巷1088号"
+    },
+    {
+      "name": "更正记录在事件链留痕并定位到第11场",
+      "passed": true,
+      "detail": "correction_events=[(3, 11)]"
+    },
+    {
+      "name": "二十场每一场的两路错单/回拨清单与定班（乙路）保持一致，更正不改路线成绩",
+      "passed": true,
+      "detail": "偏离场次=无"
+    },
+    {
+      "name": "定班回执中断再恢复后，班长凭场号可查回两路各错哪张、哪张回拨、交给谁接听",
+      "passed": true,
+      "detail": "场1→乙路；场11→乙路；场12→乙路；场20→乙路"
+    },
+    {
+      "name": "定班回执经历中断（第11–20场首次投递失败）后恢复补投，20张全部送达",
+      "passed": true,
+      "detail": "status={'delivered': 20}；outage/recovered 事件均在链"
+    },
+    {
+      "name": "两路都超限（错址>1 或回拨>2）时留人工接听",
+      "passed": true,
+      "detail": "mode=manual，reason=甲、乙两路都越过上岗闸门（错址超过 1 户或回拨超过 2 通），今晚热线不留任一路自动转写，留着…"
+    },
+    {
+      "name": "闸门按『超过才下线』：错址1/回拨2仍够格，且两路够格时定零错址的乙路",
+      "passed": true,
+      "detail": "chosen=B，eligibility={'A': {'eligible': True, 'breaches': []}, 'B': {'eligible': True, 'breaches': []}}"
+    },
+    {
+      "name": "仅一路够格时定下该路给晚班",
+      "passed": true,
+      "detail": "chosen=A，B breaches=['错址 2 户，超过上限 1 户']"
+    },
+    {
+      "name": "中文万级门牌正确归一（一万零三十二=10032，不再截成32）",
+      "passed": true,
+      "detail": "chinese_number('一万零三十二')=10032"
+    }
+  ],
+  "ok": true
+}

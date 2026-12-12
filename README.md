@@ -40,3 +40,23 @@ python3 -m app call interpret-public-address --body '{"utterance": "请问鱼仔
 ```
 
 确认数据的在线传播时，查询 `inspect-address` 可读取持久化回执。
+
+## 夜班热线两路转写试线
+
+班长在二十张已核地址的门牌解释留单上连试甲、乙两路转写：每路独立判定相符 /
+指错地址 / 需回拨，按「错址≤1 户、回拨≤2 通」闸门定班；第 11 场注入晚到的
+地址更正（到达场照开场门牌判，下一场起两路认更正地址），并演练定班回执中断后
+凭场号查回与恢复补投；二十场性能按 90ms SLO 核验。
+
+```sh
+python3 -m trial run        # 二十场连试 + 更正/回执脚本 + 条款核验，产出 reports/trial_report.md
+python3 -m trial query --changhao 1
+python3 -m trial verify
+python3 -m unittest         # 49 个测试（含 tests/test_trial.py）
+```
+
+开场结论：甲路 19 相符 / 1 错址（slip-t07 听成邻家 slip-t08）/ 0 回拨；乙路
+18 相符 / 0 错址 / 2 回拨（slip-t11、slip-t14）。特单「鱼仔巷一万零三十二号」
+（甲）与「鱼仔巷10032号」（乙）两路都认到鲤鱼巷 10032 号。两路均够格，定
+**乙路**接晚班——零错址，省下巡街员纠正甲路那趟错址工，两张未听到号正好用满
+晚班两通回拨。完整说明见 [docs/trial.md](docs/trial.md)。

@@ -8,9 +8,14 @@ from domain import aliases, districts, editions, roads
 from domain.contract import require_int, require_text
 from runtime.errors import BusinessError
 
-NUMBER = re.compile(r'(\d{1,6}|[零〇一二两三四五六七八九十百千]+)号')
-DIGITS = {letter: index for index, letter in enumerate('零一二三四五六七八九')} | {'两':2,'〇':0}
-UNITS = {'十':10,'百':100,'千':1000}
+# Door numbers may be Arabic digits or Chinese numerals.  The Chinese class
+# must include the group units 万/亿: a phrase such as 一万零三十二 is one
+# number (10032), never a truncated 零三十二 (32).
+NUMBER = re.compile(r'(\d{1,6}|[零〇一二两三四五六七八九十百千万亿]+)号')
+DIGITS = {letter: index for index, letter in enumerate('零一二三四五六七八九')} | {'两': 2, '〇': 0}
+SMALL_UNITS = {'十': 10, '百': 100, '千': 1000}
+GROUP_UNITS = {'万': 10_000, '亿': 100_000_000}
+UNITS = {**SMALL_UNITS, **GROUP_UNITS}
 
 
 @dataclass(frozen=True)
@@ -26,24 +31,55 @@ class Place:
 
 
 def chinese_number(raw):
+    """Parse a Chinese door number, e.g. 一万零三十二 -> 10032.
+
+    Returns ``None`` for text that is not a single supported numeral.
+    The legacy digit-read form (三二 -> 32, no unit) is preserved.
+    """
     chars = raw.strip()
     if chars.isdecimal():
         return int(chars)
-    if not any(letter in UNITS for letter in chars):
-        return int(''.join(str(DIGITS[ch]) for ch in chars))
-    group = current = 0
-    last_unit = 10_000
+    if not chars:
+        return None
+    if not any(ch in UNITS for ch in chars):
+        if all(ch in DIGITS for ch in chars):
+            return int(''.join(str(DIGITS[ch]) for ch in chars))
+        return None
+    total = 0          # value of completed 万/亿 groups
+    section = 0        # value inside the current 千/百/十 section
+    pending = None     # digit waiting for the following unit
+    seen_unit = False
     for char in chars:
         if char in DIGITS:
-            current = DIGITS[char]
+            pending = DIGITS[char]
+        elif char in SMALL_UNITS:
+            seen_unit = True
+            unit = SMALL_UNITS[char]
+            section += (pending if pending is not None else 1) * unit
+            pending = None
+        elif char in GROUP_UNITS:
+            seen_unit = True
+            total += (section + (pending or 0)) * GROUP_UNITS[char]
+            section = 0
+            pending = None
         else:
-            unit = UNITS[char]
-            if unit >= last_unit or (current == 0 and unit != 10):
-                return None
-            group += (current or 1) * unit
-            current = 0
-            last_unit = unit
-    return group + current
+            return None
+    return total + section + (pending or 0) if seen_unit else None
+
+
+def extract_door_number(text):
+    """Return ``(number, raw_token)`` for the unique door number in text.
+
+    A missing number yields ``(None, None)``; more than one number or an
+    unparseable token yields ``(None, token)`` so callers can ask for a
+    callback instead of guessing.
+    """
+    query = canonical(text)
+    matches = NUMBER.findall(query)
+    if len(matches) != 1:
+        return None, (matches[0] if matches else None)
+    token = matches[0]
+    return chinese_number(token), token
 
 
 def canonical(text):
@@ -110,8 +146,7 @@ def interpret(conn, body, role):
     if revision is None:
         return {'status':'unavailable','reason':'no_issued_dictionary'}
     query = canonical(utterance)
-    matches = NUMBER.findall(query)
-    number = chinese_number(matches[0]) if len(matches) == 1 else None
+    number, _token = extract_door_number(utterance)
     if not number:
         return {'status':'clarify','reason':'missing_or_invalid_house_number', 'edition':revision['edition']}
     options = [p for p in place_members(conn,revision,query) if explains(p,number) and (not ward or canonical(p.ward)==canonical(ward))]
